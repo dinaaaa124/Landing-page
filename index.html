@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page Hijab </title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d4a373;
+            --secondary: #faedcd;
+            --accent: #e9edc6;
+            --dark: #463f3a;
+            --light: #fefae0;
+            --white: #ffffff;
+            --glow: rgba(212, 163, 115, 0.4);
+            --footer-bg: #f9f5eb;
+            --success: #4CAF50;
+            --premium-gold: #d4af37;
+        }
+
+        /* Menambahkan efek scroll halus */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff9f0 0%, #fefae0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden; /* Mencegah scroll horizontal pada body */
+        }
+
+        header {
+            text-align: center;
+            padding: 90px 20px 70px;
+            background: linear-gradient(135deg, rgba(250, 237, 205, 0.9) 0%, rgba(254, 250, 224, 0.95) 100%);
+            border-bottom: 3px solid var(--primary);
+            margin-bottom: 60px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        /* --- UPDATE: Container agar Sejajar --- */
+        .container {
+            max-width: 1400px; /* Diperlebar agar 5 kartu muat */
+            margin: 0 auto 100px;
+            padding: 20px;
+            display: flex; /* Mengubah grid menjadi flex agar sejajar */
+            flex-wrap: nowrap; /* Mencegah kartu turun ke bawah */
+            gap: 20px;
+            overflow-x: auto; /* Memungkinkan scroll jika layar terlalu sempit */
+            padding-bottom: 40px; /* Ruang untuk shadow saat di-scroll */
+        }
+
+        /* Memperbaiki ukuran kartu agar konsisten dalam baris */
+        .pricing-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(212, 163, 115, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            scroll-margin-top: 50px;
+            min-width: 250px; /* Ukuran minimal agar kartu tidak gepeng */
+            flex: 1; /* Membagi ruang secara merata */
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--glow);
+        }
+
+        .pricing-card.premium {
+            border: 2px solid var(--premium-gold);
+            background: linear-gradient(to bottom, #ffffff, #fffdf0);
+        }
+
+        .pricing-card.premium::after {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            border-radius: 22px;
+            border: 2px solid var(--premium-gold);
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        .pricing-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .price span {
+            font-size: 0.8rem;
+            color: #888;
+            display: block;
+            font-weight: 400;
+        }
+
+        .features {
+            list-style: none;
+            text-align: left;
+            margin: 20px 0 30px;
+            flex-grow: 1;
+        }
+
+        .features li {
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .features li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--success);
+            position: absolute;
+            left: 0;
+            font-size: 12px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 2px solid var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: var(--dark);
+            border-color: var(--dark);
+        }
+
+        .premium .btn {
+            background: var(--premium-gold);
+            border-color: var(--premium-gold);
+        }
+
+        .badge {
+            background: var(--premium-gold);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: var(--footer-bg);
+            border-top: 3px solid var(--primary);
+        }
+
+        .copyright {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsif untuk layar kecil */
+        @media (max-width: 1024px) {
+            .container {
+                flex-wrap: nowrap; /* Tetap sejajar horizontal dengan scroll */
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Pilih Paket Sukses Toko Hijabmu</h1>
+    <p>Desain profesional untuk meningkatkan kepercayaan pelanggan Anda.</p>
+</header>
+
+<div class="container">
+    <div class="pricing-card" id="paket-lite">
+        <h3>Paket Lite</h3>
+        <div class="price">Rp 150rb<span>/Sekali Bayar</span></div>
+        <ul class="features">
+            <li>Foto Produk & Judul Menarik</li>
+            <li>Penjelasan Singkat Produk</li>
+            <li>Tombol Pesan WhatsApp Langsung</li>
+        </ul>
+        <a href="landingpage1/index.html" class="btn">Pilih Paket</a>
+    </div>
+
+    <div class="pricing-card" id="paket-basic">
+        <h3>Paket Basic</h3>
+        <div class="price">Rp 300rb<span>/Sekali Bayar</span></div>
+        <ul class="features">
+            <li>Semua Fitur Paket Lite</li>
+            <li>Keunggulan Produk Dengan Ikon </li>
+            <li>Galeri Produk</li>
+            <li>Langkah Memesan</li>
+        </ul>
+        <a href="landingpage2/index.html" class="btn">Pilih Paket</a>
+    </div>
+
+    <div class="pricing-card" id="paket-standart">
+        <h3>Paket Standart</h3>
+        <div class="price">Rp 500rb<span>/Sekali Bayar</span></div>
+        <ul class="features">
+            <li>Semua Fitur Paket Basic</li>
+            <li>Cerita Singkat Profile</li>
+            <li>Testimoni Dari pelanggan</li>
+        </ul>
+        <a href="landingpage3/index.html" class="btn">Pilih Paket</a>
+    </div>
+
+    <div class="pricing-card premium" id="paket-business">
+        <span class="badge">Paling Laris</span>
+        <h3>Paket Business</h3>
+        <div class="price">Rp 800rb<span>/Sekali Bayar</span></div>
+        <ul class="features">
+            <li>Semua Fitur Paket Standart</li>
+            <li>Perbandingan Harga Paket produk</li>
+            <li>Kotak Khusus Berisi Info</li>
+            <li>Sticky Button "Pesan"</li>
+        </ul>
+        <a href="landingpage4/index.html" class="btn">Pilih Paket</a>
+    </div>
+
+    <div class="pricing-card premium" id="paket-exclusive">
+        <span class="badge">Eksklusif</span>
+        <h3>Paket Exclusive</h3>
+        <div class="price">Rp 1jt<span>/Sekali Bayar</span></div>
+        <ul class="features">
+            <li>Semua Fitur Paket Business</li>
+            <li>Menu Navigasi</li>
+            <li>Tampilan Akun Sosial Media</li>
+            <li>Tampilan Garansi Produk</li>
+        </ul>
+        <a href="landingpage5/index.html" class="btn">Pilih Paket</a>
+    </div>
+</div>
+
+<footer>
+    <p>HijabWeb Creative - Solusi Website Profesional untuk Bisnis Hijab</p>
+</footer>
+
+<div class="copyright">
+    <p>&copy; 2026 13_DinaYunistianingsih_XIITKJ1</p>
+</div>
+
+</body>
+</html>

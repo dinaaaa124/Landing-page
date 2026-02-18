@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PashminaHijab - Koleksi Viscose Eksklusif</title>
+    <style>
+        /* --- CSS STYLE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        /* Header & Nav */
+        header {
+            background: #f3e4e4;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        /* Banner Utama (Hero) */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 10%;
+            background: linear-gradient(135deg, #ffffff 0%, #eef2f3 100%);
+            min-height: 80vh;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding-right: 50px;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .btn-cta {
+            background-color: #e67e22;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            background-color: #d35400;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 20px 20px 60px #d1d9e6, -20px -20px 60px #ffffff;
+        }
+
+        /* Seksi Deskripsi */
+        .description-section {
+            padding: 100px 10%;
+            background-color: #ddbfbf;
+            text-align: center;
+        }
+
+        .description-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .description-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            padding: 30px;
+            background: #f9f9f9;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Modal WhatsApp */
+        .whatsapp-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .whatsapp-modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .whatsapp-modal h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .whatsapp-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #25d366;
+            margin: 20px 0;
+            letter-spacing: 2px;
+        }
+
+        .whatsapp-modal p {
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128c7e;
+            transform: translateY(-2px);
+        }
+
+        .btn-copy {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-copy:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-close {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-close:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 5%;
+            }
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 50px;
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .whatsapp-modal-content {
+                padding: 30px 20px;
+            }
+
+            .whatsapp-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">PashminaHijab</div>
+        <nav>
+            <a href="#" class="btn-cta" id="beliBtn">Pesan Sekarang</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1 id="judulBanner">Pashmina Viscose Lembut & Elegan</h1>
+            <p>Kami menghadirkan produk pilihan terbaik dengan balutan lembut yang memberi rasa nyaman dan percaya diri.</p>
+            <a href="#tentang" class="btn-cta">Pelajari Lebih Lanjut</a>
+        </div>
+        <div class="hero-image">
+            <img src="hijab viscose.jpg" alt="Produk UMKM">
+        </div>
+    </section>
+
+    <section id="tentang" class="description-section">
+        <h2>Tentang Produk Kami</h2>
+        <div class="description-grid">
+            <div class="card">
+                <h3>Kualitas Terjamin</h3>
+                <p>Setiap produk melalui proses pengecekan bahan dan jahitan untuk memastikan kualitas terbaik.</p>
+            </div>
+            <div class="card">
+                <h3>Tekstur Lembut</h3>
+                <p>Menggunakan bahan bahan viscose yang ringan, adem, dan nyaman.</p>
+            </div>
+            <div class="card">
+                <h3>Harga Jujur</h3>
+                <p>Memberikan harga terbaik yang sebanding dengan kualitas yang Anda dapatkan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal WhatsApp -->
+    <div class="whatsapp-modal" id="whatsappModal">
+        <div class="whatsapp-modal-content">
+            <h3>📞 Hubungi Kami via WhatsApp</h3>
+            <p>Nomor WhatsApp kami:</p>
+            <div class="whatsapp-number" id="whatsappNumber">0812-3456-7890</div>
+            <p>Klik tombol di bawah untuk langsung chat atau salin nomor:</p>
+            <a href="https://wa.me/6281234567890?text=Halo%20PashminaHijab,%20saya%20tertarik%20dengan%20produk%20Anda" class="modal-btn btn-whatsapp" id="chatBtn">
+                💬 Chat via WhatsApp
+            </a>
+            <button class="modal-btn btn-copy" id="copyBtn">
+                📋 Salin Nomor
+            </button>
+            <button class="modal-btn btn-close" id="closeModal">
+                ✕ Tutup
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* --- JAVASCRIPT --- */
+        
+        const whatsappModal = document.getElementById('whatsappModal');
+        const beliBtn = document.getElementById('beliBtn');
+        const closeModal = document.getElementById('closeModal');
+        const copyBtn = document.getElementById('copyBtn');
+        const whatsappNumber = document.getElementById('whatsappNumber');
+        const chatBtn = document.getElementById('chatBtn');
+
+        // Tampilkan modal saat tombol "Pesan Sekarang" diklik
+        beliBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            whatsappModal.style.display = 'flex';
+        });
+
+        // Tutup modal saat tombol "Tutup" diklik
+        closeModal.addEventListener('click', function() {
+            whatsappModal.style.display = 'none';
+        });
+
+        // Tutup modal saat klik di luar modal
+        window.addEventListener('click', function(e) {
+            if (e.target === whatsappModal) {
+                whatsappModal.style.display = 'none';
+            }
+        });
+
+        // Salin nomor WhatsApp ke clipboard
+        copyBtn.addEventListener('click', function() {
+            const nomor = whatsappNumber.textContent.replace(/-/g, '');
+            navigator.clipboard.writeText(nomor).then(() => {
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '✓ Tersalin!';
+                copyBtn.style.backgroundColor = '#27ae60';
+                
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                    copyBtn.style.backgroundColor = '#3498db';
+                }, 2000);
+            }).catch(err => {
+                alert('Gagal menyalin nomor. Silakan salin manual.');
+            });
+        });
+
+        // Efek Scroll Halus (Smooth Scroll)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if(this.id !== 'chatBtn') { // Jangan smooth scroll untuk tombol WhatsApp
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        console.log("Landing page UMKM Pashmina!");
+    </script>
+
+</body>
+</html>

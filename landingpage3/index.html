@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PashminaHijab - Koleksi Viscose Eksklusif</title>
+    <style>
+        /* --- CSS STYLE --- */
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body { line-height: 1.6; color: #333; background-color: #f8f9fa; }
+
+        header {
+            background: linear-gradient(135deg, #e8eaf6 0%, #d1c4e9 100%);
+            padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo { 
+            font-size: 1.5rem; font-weight: bold; color: #5e35b1; 
+        }
+
+        .hero {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 60px 10%; 
+            background: linear-gradient(135deg, #ffebee 0%, #f8bbd0 100%);
+            min-height: 70vh;
+            box-shadow: 0 4px 15px rgba(248, 187, 208, 0.2);
+        }
+
+        .hero-text { flex: 1; padding-right: 50px; }
+        .hero-text h1 { 
+            font-size: 2.8rem; color: #c2185b; margin-bottom: 20px; 
+            font-weight: 600;
+        }
+        .hero-text p {
+            color: #78909c; 
+            font-size: 1.1rem;
+        }
+        
+        .btn-cta {
+            background: linear-gradient(135deg, #81c784 0%, #a5d6a7 100%);
+            color: white; padding: 12px 30px;
+            text-decoration: none; border-radius: 50px; 
+            font-weight: bold;
+            transition: 0.3s; display: inline-block; 
+            border: none; cursor: pointer;
+            box-shadow: 0 3px 10px rgba(129, 199, 132, 0.3);
+            font-size: 1.1rem;
+        }
+
+        .btn-cta:hover { 
+            transform: translateY(-3px) scale(1.03); 
+            box-shadow: 0 5px 15px rgba(129, 199, 132, 0.4);
+        }
+
+        .hero-image img {
+            max-width: 400px; border-radius: 20px;
+            box-shadow: 15px 15px 40px rgba(0,0,0,0.15);
+            border: 4px solid white;
+            transition: transform 0.3s;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Seksi Keunggulan */
+        .keunggulan {
+            display: flex; justify-content: center; gap: 30px;
+            padding: 30px 10%; 
+            background: linear-gradient(135deg, #e8eaf6 0%, #d1c4e9 100%);
+            flex-wrap: wrap;
+            box-shadow: 0 3px 10px rgba(149, 117, 205, 0.15);
+        }
+        .icon-box { 
+            display: flex; align-items: center; gap: 10px; 
+            font-weight: bold; color: #5e35b1; 
+            padding: 12px 22px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .icon-box:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+        }
+
+        /* Galeri Produk */
+        .gallery-section { 
+            padding: 80px 10%; 
+            text-align: center; 
+            background-color: #ffffff;
+        }
+        
+        .gallery-section h2 {
+            color: #5e35b1;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px; margin-top: 40px;
+        }
+        .gallery-item img {
+            width: 100%; height: 350px; object-fit: cover;
+            border-radius: 15px; 
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid #f5f5f5;
+        }
+        .gallery-item img:hover { 
+            transform: scale(1.03); 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .gallery-item p {
+            color: #5e35b1;
+            font-weight: bold;
+            margin-top: 12px;
+            font-size: 1.05rem;
+        }
+
+        /* Grid Deskripsi Tambahan */
+        .description-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px; margin-top: 50px;
+        }
+
+        /* Seksi Deskripsi & Kontak */
+        .description-section { 
+            padding: 80px 10%; 
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            text-align: center; 
+        }
+        
+        .description-section h2 {
+            color: #1976d2;
+        }
+
+        .card { 
+            padding: 28px; 
+            background: white; 
+            border-radius: 15px; 
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .card h3 {
+            color: #1976d2;
+            margin-bottom: 12px;
+        }
+
+        /* Fitur Testimoni */
+        .testi-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px; margin-top: 30px;
+        }
+        .testi-item img {
+            width: 100%; 
+            aspect-ratio: 4 / 3; 
+            object-fit: cover;
+            border-radius: 12px; 
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .testi-item img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        footer { 
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            color: #2e7d32; 
+            text-align: center; 
+            padding: 20px;
+            box-shadow: 0 -3px 10px rgba(46, 125, 50, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; padding: 40px 5%; }
+            .hero-text { padding-right: 0; margin-bottom: 40px; }
+        }
+
+        .testi-item img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">PashminaHijab</div>
+        <nav>
+            <a href="https://wa.me/6281234567890" class="btn-cta">Chat Admin</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1 id="judulBanner">Pashmina Viscose Lembut & Elegan</h1>
+            <p>Hadirkan kenyamanan maksimal dengan tekstur bahan premium. Cocok untuk acara formal maupun daily wear.</p>
+            <a href="#galeri" class="btn-cta">Lihat Koleksi</a>
+        </div>
+        <div class="hero-image">
+            <img src="hijab viscose.jpg" alt="Produk Utama">
+        </div>
+    </section>
+
+    <div class="keunggulan">
+        <div class="icon-box"><span>🚚</span> Gratis Ongkir Se-Indonesia</div>
+        <div class="icon-box"><span>✨</span> Bahan Anti Gerah</div>
+        <div class="icon-box"><span>💖</span> Real Pict 100%</div>
+    </div>
+
+    <section id="cerita" style="padding: 80px 10%; background: white; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+        <h2 style="margin-bottom: 20px; color: #5e35b1; font-size: 2.2rem;">Cerita Kami</h2>
+        <div style="max-width: 800px; margin: 0 auto; color: #555; line-height: 1.8;">
+            <p>Berawal dari keinginan untuk menyediakan hijab yang tidak hanya cantik dipandang, tetapi juga nyaman dipakai seharian di iklim tropis. <strong style="color: #5e35b1;">PashminaHijab</strong> hadir sejak 2020 dengan misi memberdayakan pengrajin lokal untuk menghasilkan kualitas butik dengan harga yang tetap terjangkau. Kami percaya bahwa setiap wanita berhak merasa anggun tanpa harus mengorbankan kenyamanan.</p>
+        </div>
+    </section>
+
+    <section id="galeri" class="gallery-section">
+        <h2>Koleksi Warna Favorit</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="viscosestripedshawl.jpg" alt="Pashmina Warna 1">
+                <p>Pashmina Viscose Striped Shawl</p>
+            </div>
+            <div class="gallery-item">
+                <img src="pviscosbamboo.jpg" alt="Pashmina Warna 2">
+                <p>Pashmina Viscose Bamboo Polos</p>
+            </div>
+            <div class="gallery-item">
+                <img src="viscosegradasi.jpg" alt="Pashmina Warna 3">
+                <p>Pashmina Viscose Shawl Gradasi</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tentang" class="description-section">
+        <h2>Tentang Produk Kami</h2>
+        <div class="description-grid">
+            <div class="card">
+                <h3>Kualitas Terjamin</h3>
+                <p>Setiap produk melalui proses pengecekan bahan dan jahitan untuk memastikan kualitas terbaik.</p>
+            </div>
+            <div class="card">
+                <h3>Tekstur Lembut</h3>
+                <p>Menggunakan bahan viscose yang ringan, adem, dan nyaman.</p>
+            </div>
+            <div class="card">
+                <h3>Harga Jujur</h3>
+                <p>Memberikan harga terbaik yang sebanding dengan kualitas yang Anda dapatkan.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimoni" style="padding: 80px 10%; text-align: center; background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);">
+        <h2 style="color: #e65100;">Apa Kata Mereka?</h2>
+        <p style="color: #795548; margin-bottom: 30px;">Ribuan pelanggan puas dengan kualitas Pashmina kami</p>
+        <div class="testi-grid">
+            <div class="testi-item">
+                <img src="testiii.jpg" alt="Testimoni 1"> 
+            </div>
+            <div class="testi-item">
+                <img src="test2.jpg" alt="Testimoni 2">
+            </div>
+            <div class="testi-item">
+                <img src="testi3.jpg" alt="Testimoni 3">
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="description-section" style="background: linear-gradient(135deg, #e8eaf6 0%, #d1c4e9 100%);">
+        <h2 style="color: #5e35b1;">Pesan Sekarang</h2>
+        <div class="card" style="background: white;">
+            <p style="color: #555; line-height: 1.8;">Dapatkan harga spesial untuk pembelian minimal 3 pcs! Kami menjamin kualitas jahitan tepi yang rapi (bukan neci).</p>
+            <br>
+            <p style="color: #555;"><strong>Hubungi kami untuk pemesanan:</strong></p>
+            <p style="font-size: 1.3rem; color: #5e35b1; font-weight: bold; margin: 15px 0;">WhatsApp: 0812 3456 7891</p>
+            <br>
+            <a href="https://wa.me/6281234567890?text=Halo%20PashminaHijab,%20saya%20mau%20order%20Pashmina%20Viscose" class="btn-cta" style="background: linear-gradient(135deg, #8bc34a 0%, #aed581 100%); box-shadow: 0 3px 10px rgba(139, 195, 74, 0.3);">
+                Hubungi via WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 PashminaHijab - Keanggunan dalam Kesederhanaan</p>
+    </footer>
+
+    <script>
+        // Efek Scroll Halus
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if(this.getAttribute('href') !== "#") {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
